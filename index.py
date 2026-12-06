@@ -8,6 +8,15 @@ from openai import OpenAI
 
 app = FastAPI(title="Fine-Print & Dark Pattern Trap Detector")
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["POST", "GET", "OPTIONS"],
+    allow_headers=["*"],
+)
+
 MODEL = "gpt-5.4-mini"
 MAX_TURNS = 8
 PRICE_PER_M = {"input": 0.75, "output": 4.50}
